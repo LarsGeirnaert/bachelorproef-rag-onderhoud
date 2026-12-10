@@ -4,21 +4,22 @@
 % Gebaseerd op document class `hogent-article'
 % zie <https://github.com/HoGentTIN/latex-hogent-article>
 
-% Voor een voorstel in het Engels: voeg de documentclass-optie [english] toe.
-% Let op: kan enkel na toestemming van de bachelorproefcoördinator!
 \documentclass{hogent-article}
 
 % Invoegen bibliografiebestand
 \addbibresource{voorstel.bib}
 
+% Kleurmarkeringen voor de ontvankelijkheidscheck (zie legenda in de inleiding)
+\usepackage{xcolor}
+\newcommand{\markprobleem}[1]{\colorbox{yellow!40}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}}
+\newcommand{\markhoofdvraag}[1]{\colorbox{green!25}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}}
+\newcommand{\markprobleemdeelvragen}[1]{\colorbox{cyan!25}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}}
+\newcommand{\markoplossingdeelvragen}[1]{\colorbox{orange!30}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}}
+
 % Informatie over de opleiding, het vak en soort opdracht
 \studyprogramme{Professionele bachelor toegepaste informatica}
 \course{Bachelorproef}
 \assignmenttype{Onderzoeksvoorstel}
-% Voor een voorstel in het Engels, haal de volgende 3 regels uit commentaar
-% \studyprogramme{Bachelor of applied information technology}
-% \course{Bachelor thesis}
-% \assignmenttype{Research proposal}
 
 \academicyear{2026-2027}
 
@@ -27,6 +28,8 @@
 \author{Lars Geirnaert}
 \email{lars.geirnaert@student.hogent.be}
 
+% [TODO] Vul de naam van je promotor in en haal de regel uit commentaar.
+% \supervisor{NAAM PROMOTOR}
 \supervisor[Co-promotor]{J. Mussche (Volvo Cars Gent)}
 
 \specialisation{AI \& Data Engineering}
@@ -35,8 +38,11 @@
 \begin{document}
 
 \begin{abstract}
-  Hier schrijf je de samenvatting van je voorstel, als een doorlopende tekst van één paragraaf. Let op: dit is geen inleiding, maar een samenvattende tekst van heel je voorstel met inleiding (voorstelling, kaderen thema), probleemstelling en centrale onderzoeksvraag, onderzoeksdoelstelling (wat zie je als het concrete resultaat van je bachelorproef?), voorgestelde methodologie, verwachte resultaten en meerwaarde van dit onderzoek (wat heeft de doelgroep aan het resultaat?).
+  % [TODO] Pas aan zodra je de rest van het voorstel hebt aangepast.
+  Technische onderhoudsdocumentatie is omvangrijk, versnipperd en vol vakjargon, waardoor technici bij Volvo Cars Gent veel tijd verliezen aan zoeken. Een chatbot die een taalmodel combineert met \emph{retrieval-augmented generation} (RAG) kan helpen, maar in een veiligheidskritische onderhoudscontext zijn hallucinaties onaanvaardbaar, en omdat de documentatie vertrouwelijk is moet het taalmodel lokaal draaien. Dit voorstel onderzoekt welke RAG-configuratie (chunkingstrategie, embeddingmodel en retrievalmethode) met een lokaal gehost taalmodel de meest betrouwbare antwoorden geeft op Nederlandstalige technische onderhoudsdocumentatie, gemeten aan de hand van antwoordcorrectheid en hallucinatiegraad. Het onderzoek is een vergelijkende studie: eerst worden de noden en de kenmerken van de documentatie in kaart gebracht, daarna worden de configuraties getest op een gemeenschappelijke, door een domeinexpert gevalideerde testset, onder meer met het evaluatieframework RAGAs. Als eindresultaat worden een onderbouwd advies en een proof-of-concept verwacht. Naar verwachting presteert een hybride retrievalmethode met structuurbewuste chunking het best, en beperken bronvermelding en ``ik weet het niet''-antwoorden de hallucinaties verder. Voor de technici van Volvo Cars Gent betekent dit sneller toegang tot betrouwbare informatie, en voor het bedrijf een onderbouwde basis voor een lokale RAG-oplossing.
 \end{abstract}
+
+\noindent\textbf{GitHub-repo:} \url{https://github.com/LarsGeirnaert/bachelorproef-rag-onderhoud}
 
 \tableofcontents
 
