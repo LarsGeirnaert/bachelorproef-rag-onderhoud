@@ -30,9 +30,11 @@ all: $(pdfs) ## Compile all LaTeX files (see list below)
 %.pdf: %.tex
 	[ -d $(output_dir) ] || mkdir -pv $(output_dir)
 	$(latex_cmd) $<
+	$(MAKE) clean
 
 clean: ## Delete LaTeX auxiliary files
-	rm -vf "$(output_dir)"/*.{bak,aux,log,nav,out,snm,ptc,toc,bbl,blg,idx,ilg,ind,tcp,vrb,tps,lof,log,lol,lot,synctex.gz,fls,fdb_latexmk,bcf,run.xml,xdv}
+	latexmk -c -output-directory="$(output_dir)"
+	rm -vf "$(output_dir)"/*.{xdv,run.xml} 2>/dev/null || true
 	rm -vrf "$(output_dir)"/_minted*
 
 mrproper: clean ## Delete LaTeX auxiliary files and PDFs
