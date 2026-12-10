@@ -3,18 +3,27 @@
 %==============================================================================
 % Gebaseerd op document class `hogent-article'
 % zie <https://github.com/HoGentTIN/latex-hogent-article>
-
 \documentclass{hogent-article}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{framed}
+\usepackage{xurl}
+% minder woordafbrekingen
+\hyphenpenalty=5000
+\exhyphenpenalty=5000
+\tolerance=2000
+\emergencystretch=4em
 
 % Invoegen bibliografiebestand
 \addbibresource{voorstel.bib}
 
 % Kleurmarkeringen voor de ontvankelijkheidscheck (zie legenda in de inleiding)
 \usepackage{xcolor}
-\newcommand{\markprobleem}[1]{\colorbox{yellow!40}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}}
-\newcommand{\markhoofdvraag}[1]{\colorbox{green!25}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}}
-\newcommand{\markprobleemdeelvragen}[1]{\colorbox{cyan!25}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}}
-\newcommand{\markoplossingdeelvragen}[1]{\colorbox{orange!30}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}}
+\newcommand{\markbox}[2]{\par\colorlet{shadecolor}{#1}\begin{shaded}\noindent #2\end{shaded}}
+\newcommand{\markprobleem}[1]{\markbox{yellow!40}{#1}}
+\newcommand{\markhoofdvraag}[1]{\markbox{green!25}{#1}}
+\newcommand{\markprobleemdeelvragen}[1]{\markbox{cyan!25}{#1}}
+\newcommand{\markoplossingdeelvragen}[1]{\markbox{orange!30}{#1}}
 
 % Informatie over de opleiding, het vak en soort opdracht
 \studyprogramme{Professionele bachelor toegepaste informatica}

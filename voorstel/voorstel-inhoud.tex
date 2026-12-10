@@ -9,9 +9,9 @@
 \label{sec:inleiding}
 
 \noindent\emph{Legende kleurmarkering:}
-\colorbox{yellow!40}{concrete probleemstelling}\enspace
-\colorbox{green!25}{hoofdonderzoeksvraag}\enspace
-\colorbox{cyan!25}{deelvragen probleemdomein}\enspace
+\colorbox{yellow!40}{concrete probleemstelling} \hspace{0.3em}
+\colorbox{green!25}{hoofdonderzoeksvraag} \hspace{0.3em}
+\colorbox{cyan!25}{deelvragen probleemdomein} \hspace{0.3em}
 \colorbox{orange!30}{deelvragen oplossingsdomein}
 
 \subsection{Kader en doelgroep}
@@ -107,10 +107,11 @@ Klassieke RAG-systemen die ongestructureerde tekst als losse fragmenten opslaan 
 
 Het onderzoek is een vergelijkende studie, aangevuld met een proof-of-concept. Tabel~\ref{tab:methodologie} koppelt elke deelvraag aan de aanpak.
 
-\begin{table}[h]
+\begin{table*}[!t]
   \centering
   \small
-  \begin{tabular}{|p{1.6cm}|p{4.6cm}|p{7.8cm}|}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabularx}{\textwidth}{|p{1.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
     \hline
     \textbf{Deelvraag} & \textbf{Techniek} & \textbf{Deliverable} \\
     \hline
@@ -124,10 +125,10 @@ Het onderzoek is een vergelijkende studie, aangevuld met een proof-of-concept. T
     O4 & Experiment op een gemeenschappelijke testset & Meetresultaten per configuratie \\
     O5 & Analyse van de resultaten, bouw van een proof-of-concept & Advies en werkende chatbot \\
     \hline
-  \end{tabular}
+  \end{tabularx}
   \caption{Koppeling van de deelvragen aan techniek en deliverable.}
   \label{tab:methodologie}
-\end{table}
+\end{table*}
 
 \paragraph{Stappen.}
 \begin{enumerate}
@@ -140,9 +141,10 @@ Het onderzoek is een vergelijkende studie, aangevuld met een proof-of-concept. T
   \item \textbf{Proof-of-concept.} De beste configuratie uitwerken tot een werkende chatbot.
 \end{enumerate}
 
-\begin{table}[h]
+\begin{table}[!t]
   \centering
-  \begin{tabular}{|l|l|}
+  \small
+  \begin{tabularx}{\columnwidth}{|p{2.8cm}|>{\raggedright\arraybackslash}X|}
     \hline
     \textbf{Onderdeel} & \textbf{Te vergelijken opties} \\
     \hline
@@ -151,7 +153,7 @@ Het onderzoek is een vergelijkende studie, aangevuld met een proof-of-concept. T
     Retrievalmethode & dense, BM25, hybride, eventueel met reranking \\
     Taalmodel & één lokaal gehost model (constant) \\
     \hline
-  \end{tabular}
+  \end{tabularx}
   \caption{Te vergelijken variabelen.}
   \label{tab:variabelen}
 \end{table}
