@@ -8,11 +8,15 @@
 \section{Inleiding}%
 \label{sec:inleiding}
 
-\noindent\emph{Legende kleurmarkering:}
-\colorbox{yellow!40}{concrete probleemstelling} \hspace{0.3em}
-\colorbox{green!25}{hoofdonderzoeksvraag} \hspace{0.3em}
-\colorbox{cyan!25}{deelvragen probleemdomein} \hspace{0.3em}
-\colorbox{orange!30}{deelvragen oplossingsdomein}
+\noindent\footnotesize\emph{Legende kleurmarkering:}\\[4pt]
+\begin{tabular}{@{}l@{\hspace{1.2em}}l@{}}
+  \legendbadge{colProbleemBg}{colProbleemLine}{concrete probleemstelling} &
+  \legendbadge{colHoofdBg}{colHoofdLine}{hoofdonderzoeksvraag} \\[5pt]
+  \legendbadge{colDeelPBg}{colDeelPLine}{deelvragen probleemdomein} &
+  \legendbadge{colDeelOBg}{colDeelOLine}{deelvragen oplossingsdomein}
+\end{tabular}
+\normalsize\vspace{6pt}
+
 
 \subsection{Kader en doelgroep}
 Technische onderhoudsdocumentatie zoals handleidingen, procedures, werkinstructies en storingsrapporten is omvangrijk, versnipperd over systemen, beschikbaar in verschillende formaten en bevat veel vakjargon. Een chatbot die een taalmodel combineert met \textit{retrieval-augmented generation} (RAG) baseert zijn antwoorden op opgehaalde externe documenten \parencite{Lewis2020}, en kan zo technici helpen bij het raadplegen van eigen bedrijfsdocumenten. Dit onderzoek is gericht op technici en operators bij Volvo Cars Gent die onderhoudsinformatie opzoeken, in samenwerking met co-promotor Joris Mussche.

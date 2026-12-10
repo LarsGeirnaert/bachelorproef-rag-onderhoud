@@ -6,24 +6,63 @@
 \documentclass{hogent-article}
 \usepackage{tabularx}
 \usepackage{array}
-\usepackage{framed}
 \usepackage{xurl}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+
 % minder woordafbrekingen
-\hyphenpenalty=5000
-\exhyphenpenalty=5000
-\tolerance=2000
-\emergencystretch=4em
+\usepackage{microtype}
+\hyphenpenalty=200
+\exhyphenpenalty=200
+\tolerance=1000
+\emergencystretch=1.5em
 
 % Invoegen bibliografiebestand
 \addbibresource{voorstel.bib}
 
+% Eigen subtiele kleurenpalet
+\definecolor{colProbleemBg}{HTML}{FDF8E8}   % Zacht warm crème/zand
+\definecolor{colProbleemLine}{HTML}{D4A017} % Okergeel randje
+
+\definecolor{colHoofdBg}{HTML}{EDF6F2}      % Zacht saliegroen
+\definecolor{colHoofdLine}{HTML}{2E8B57}    % Zeegroen randje
+
+\definecolor{colDeelPBg}{HTML}{EEF4FA}      % Zacht ijsblauw
+\definecolor{colDeelPLine}{HTML}{3B7EA1}    % Staalblauw randje
+
+\definecolor{colDeelOBg}{HTML}{FBF1EC}      % Zacht perzik/zalm
+\definecolor{colDeelOLine}{HTML}{C86D51}    % Terracotta randje
+
 % Kleurmarkeringen voor de ontvankelijkheidscheck (zie legenda in de inleiding)
-\usepackage{xcolor}
-\newcommand{\markbox}[2]{\par\colorlet{shadecolor}{#1}\begin{shaded}\noindent #2\end{shaded}}
-\newcommand{\markprobleem}[1]{\markbox{yellow!40}{#1}}
-\newcommand{\markhoofdvraag}[1]{\markbox{green!25}{#1}}
-\newcommand{\markprobleemdeelvragen}[1]{\markbox{cyan!25}{#1}}
-\newcommand{\markoplossingdeelvragen}[1]{\markbox{orange!30}{#1}}
+\newtcolorbox{markbox}[2]{
+  enhanced,
+  breakable,
+  colback=#1,
+  colframe=#2,
+  boxrule=0pt,
+  leftrule=3pt,
+  arc=2pt,
+  top=6pt, bottom=6pt, left=8pt, right=8pt,
+  before skip=6pt, after skip=6pt
+}
+
+\newcommand{\markprobleem}[1]{\begin{markbox}{colProbleemBg}{colProbleemLine}#1\end{markbox}}
+\newcommand{\markhoofdvraag}[1]{\begin{markbox}{colHoofdBg}{colHoofdLine}#1\end{markbox}}
+\newcommand{\markprobleemdeelvragen}[1]{\begin{markbox}{colDeelPBg}{colDeelPLine}#1\end{markbox}}
+\newcommand{\markoplossingdeelvragen}[1]{\begin{markbox}{colDeelOBg}{colDeelOLine}#1\end{markbox}}
+
+% Voor duidelijke, strakke badges in de legende
+\newcommand{\legendbadge}[3]{%
+  \tikz[baseline=(char.base)]\node[
+    fill=#1,
+    draw=#2,
+    line width=0.8pt,
+    rounded corners=2.5pt,
+    inner xsep=6pt,
+    inner ysep=2.5pt,
+    font=\footnotesize\sffamily
+  ] (char) {\textcolor{#2}{\textbf{\textbullet}}~#3};%
+}
 
 % Informatie over de opleiding, het vak en soort opdracht
 \studyprogramme{Professionele bachelor toegepaste informatica}
@@ -39,7 +78,7 @@
 
 % [TODO] Vul de naam van je promotor in en haal de regel uit commentaar.
 % \supervisor{NAAM PROMOTOR}
-\supervisor[Co-promotor]{J. Mussche (Volvo Cars Gent)}
+\supervisor[Co-promotor]{J. Mussche (Volvo Cars Gent, \href{mailto:joris.mussche@volvocars.com}{joris.mussche@volvocars.com}) \\ \textbf{GitHub-repo:} \url{https://github.com/LarsGeirnaert/bachelorproef-rag-onderhoud}}
 
 \specialisation{AI \& Data Engineering}
 \keywords{Retrieval-augmented generation, lokaal taalmodel, hallucinaties, technische documentatie, Nederlands}
@@ -50,8 +89,6 @@
   % [TODO] Pas aan zodra je de rest van het voorstel hebt aangepast.
   Technische onderhoudsdocumentatie is omvangrijk, versnipperd en vol vakjargon, waardoor technici bij Volvo Cars Gent veel tijd verliezen aan zoeken. Een chatbot die een taalmodel combineert met \emph{retrieval-augmented generation} (RAG) kan helpen, maar in een veiligheidskritische onderhoudscontext zijn hallucinaties onaanvaardbaar, en omdat de documentatie vertrouwelijk is moet het taalmodel lokaal draaien. Dit voorstel onderzoekt welke RAG-configuratie (chunkingstrategie, embeddingmodel en retrievalmethode) met een lokaal gehost taalmodel de meest betrouwbare antwoorden geeft op Nederlandstalige technische onderhoudsdocumentatie, gemeten aan de hand van antwoordcorrectheid en hallucinatiegraad. Het onderzoek is een vergelijkende studie: eerst worden de noden en de kenmerken van de documentatie in kaart gebracht, daarna worden de configuraties getest op een gemeenschappelijke, door een domeinexpert gevalideerde testset, onder meer met het evaluatieframework RAGAs. Als eindresultaat worden een onderbouwd advies en een proof-of-concept verwacht. Naar verwachting presteert een hybride retrievalmethode met structuurbewuste chunking het best, en beperken bronvermelding en ``ik weet het niet''-antwoorden de hallucinaties verder. Voor de technici van Volvo Cars Gent betekent dit sneller toegang tot betrouwbare informatie, en voor het bedrijf een onderbouwde basis voor een lokale RAG-oplossing.
 \end{abstract}
-
-\noindent\textbf{GitHub-repo:} \url{https://github.com/LarsGeirnaert/bachelorproef-rag-onderhoud}
 
 \tableofcontents
 
