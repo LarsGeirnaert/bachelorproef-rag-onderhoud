@@ -98,7 +98,7 @@ De belangrijkste variabelen zijn de chunkingstrategie (vaste grootte, recursief,
 Voor de automatische evaluatie van RAG-systemen ontwikkelden \textcite{Es2024} het framework \textbf{RAGAs}, dat zonder vooraf geannoteerde referentieantwoorden drie kwaliteitsdimensies meet: \emph{faithfulness} (in hoeverre het antwoord onderbouwd wordt door de opgehaalde context, om hallucinaties op te sporen), \emph{answer relevance} (in hoeverre het antwoord direct ingaat op de gestelde vraag) en \emph{context relevance} (in hoeverre de opgehaalde context gefocust is en weinig overbodige ruis bevat). Klassieke retrievalmetrieken (zoals \emph{Hit Rate}, \emph{MRR} en \emph{NDCG}) en vergelijkingen met referentieantwoorden (zoals \emph{Exact Match}, \emph{F1}, \emph{BLEU} en \emph{ROUGE}) kunnen ook gebruikt worden~\autocite{Gao2024}. \textcite{Lukens2025} merken op dat geautomatiseerde beoordelingen door een taalmodel (\emph{LLM-as-judge}) soms te mild of slecht geijkt kunnen zijn, waardoor validatie met een testset en menselijke controle belangrijk blijft.
 
 \subsubsection{Gelijkaardig onderzoek}
-De inzet van RAG-systemen werd onderzocht voor foutdiagnose op basis van technische onderhoudshandleidingen door \textcite{Lukens2025}. Zij vergeleken verschillende manieren om handleidingen te verwerken en op te slaan (\emph{raw \& chunked}, \emph{cleaned \& chunked} en \emph{structured}) met een standaard taalmodel zonder context (\emph{LLM-only}) en een puur zoeksysteem (\emph{retrieval-only})~\autocite{Lukens2025}. Hun resultaten tonen aan dat directe zoekmethoden bij het exact koppelen van foutcodes meestal beter presteren, en dat RAG in een deel van de gevallen zelfs ruis kan toevoegen~\autocite{Lukens2025}. Het voorgestelde onderzoek bij Volvo Cars Gent bouwt deels voort op deze inzichten, maar verschilt door de focus op Nederlandstalige onderhoudsdocumentatie, een volledig lokaal gehost (\emph{on-premise}) taalmodel en een systematische vergelijking van chunking-, embedding- en retrievalconfiguraties.
+De inzet van RAG-systemen werd onderzocht voor foutdiagnose op basis van technische onderhoudshandleidingen door \textcite{Lukens2025}. Zij vergeleken verschillende manieren om handleidingen te verwerken en op te slaan (\emph{raw \& chunked}, \emph{cleaned \& chunked} en \emph{structured}) met een standaard taalmodel zonder context (\emph{LLM-only}) en een puur zoeksysteem (\emph{retrieval-only})~\autocite{Lukens2025}. Hun resultaten tonen aan dat directe zoekmethoden bij het exact koppelen van foutcodes meestal beter presteren, en dat RAG in een deel van de gevallen zelfs ruis kan toevoegen~\autocite{Lukens2025}. Specifiek binnen Volvo Cars Gent ontwikkelde \textcite{Leirens2026} eerder al een lokaal \textit{Agentic GraphRAG}-systeem voor foutdiagnose op basis van een Neo4j-kennisgraaf en gestructureerde installatiedata zoals EPLAN-schema's en stuklijsten, waarbij voor meertalige vector-matching eveneens gekozen werd voor het lokale embeddingmodel BGE-M3 \parencite{Leirens2026}. In zijn mogelijke uitbreidingen suggereert hij om deze graafstructuur in de toekomst hybride te combineren met een vectorstore voor ongestructureerde PDF-handleidingen \parencite{Leirens2026}. Het voorgestelde onderzoek bij Volvo Cars Gent bouwt voort op beide inzichten, maar verschilt door de focus op Nederlandstalige ongestructureerde onderhoudsdocumentatie, een lokaal gehost taalmodel en een systematische vergelijking van chunking-, embedding- en retrievalconfiguraties. Het voorgestelde onderzoek bij Volvo Cars Gent bouwt deels voort op deze inzichten, maar verschilt door de focus op Nederlandstalige onderhoudsdocumentatie, een volledig lokaal gehost (\emph{on-premise}) taalmodel en een systematische vergelijking van chunking-, embedding- en retrievalconfiguraties.
 
 \subsubsection{GraphRAG}
 Klassieke RAG-systemen die ongestructureerde tekst als losse fragmenten opslaan in een vectordatabank hebben soms het \emph{context killer}-probleem, waarbij samenhangende informatie verspreid raakt over meerdere chunks~\autocite{Lukens2025}. GraphRAG pakt dit aan door een kennisgraaf uit de documenten op te bouwen, zodat het systeem over complexe verbanden tussen verschillende onderdelen van het corpus kan redeneren~\autocite{Edge2024}. Dit sluit aan bij de bredere architecturale visie binnen het stagebedrijf om kennisgrafen, RAG en ontologieën te combineren, en wordt daarom als extra testopstelling opgenomen.
@@ -120,8 +120,8 @@ Het onderzoek is een vergelijkende studie, aangevuld met een proof-of-concept. T
     \textbf{Deelvraag} & \textbf{Techniek} & \textbf{Deliverable} \\
     \hline
     P1 & Korte, gestructureerde gesprekken met technici en de co-promotor & Overzicht van werkwijze en knelpunten \\
-    P2 & Documentanalyse van de beschikbare bronnen & Beschrijving van de testcorpus \\
-    P3 & Literatuurstudie & Overzicht van fouttypes en risico's \\
+    P2 & Documentanalyse van de beschikbare bronnen & Beschrijving van de testset \\
+    P3 & Literatuurstudie & Overzicht van risico's en fouttypes \\
     P4 & Literatuurstudie en overleg met Volvo & Lijst van randvoorwaarden \\
     O1 & Literatuurstudie & Overzicht van configuratiekeuzes \\
     O2 & Literatuurstudie en korte verkennende tests & Gemotiveerde selectie van modellen \\
@@ -136,35 +136,36 @@ Het onderzoek is een vergelijkende studie, aangevuld met een proof-of-concept. T
 
 \paragraph{Stappen.}
 \begin{enumerate}
-  \item \textbf{Probleemanalyse (P1--P4).} Literatuurstudie, korte gesprekken met technici en documentanalyse om noden, documenttypes en randvoorwaarden vast te leggen. [TODO: aanvullen zodra Joris antwoordt over type, taal, formaat en vertrouwelijkheid.]
+  \item \textbf{Probleemanalyse (P1--P4).} Literatuurstudie, korte gesprekken met technici en documentanalyse om noden, documenttypes en randvoorwaarden vast te leggen. [TODO voor mezelf: aanvullen zodra co-promotor antwoordt over type, taal, formaat en vertrouwelijkheid.]
   \item \textbf{Oplossingsverkenning (O1--O3).} Literatuurstudie naar configuratiekeuzes, modellen en metrieken, met een onderbouwde selectie van kandidaten.
   \item \textbf{Testset opstellen.} Een gemeenschappelijke set van vragen met referentieantwoord en bronverwijzing, gevalideerd door een domeinexpert, inclusief vragen waarvan het antwoord niet in de documentatie staat.
-  \item \textbf{Implementatie.} Elke combinatie van de variabelen in Tabel~\ref{tab:variabelen} bouwen, met een constant gehouden lokaal taalmodel.
+  \item \textbf{Implementatie.} Elke combinatie van de variabelen in Tabel~\ref{tab:variabelen} bouwen, met een constant gehouden lokaal taalmodel, aangevuld met GraphRAG als extra testopstelling.
   \item \textbf{Metingen (O4).} Alle configuraties beantwoorden dezelfde testvragen en worden beoordeeld op antwoordcorrectheid, hallucinatiegraad, trouw aan de bron en retrievalkwaliteit, onder meer via RAGAs~\autocite{Es2024}.
-  \item \textbf{Analyse en advies (O5).} Vergelijken van de configuraties, nagaan of hallucinaties ontstaan door slechte retrieval of door het taalmodel, en maatregelen zoals bronvermelding en ``ik weet het niet''-antwoorden testen.
+  \item \textbf{Analyse en advies (O5).} Vergelijken van de configuraties, nagaan of hallucinaties ontstaan door slechte retrieval of door het taalmodel, en maatregelen zoals bronvermelding en antwoorden die ``ik weet het niet''-antwoorden, testen.
   \item \textbf{Proof-of-concept.} De beste configuratie uitwerken tot een werkende chatbot.
 \end{enumerate}
 
-\begin{table}[!t]
+\begin{table*}[htbp]
   \centering
-  \small
-  \begin{tabularx}{\columnwidth}{|p{2.8cm}|>{\raggedright\arraybackslash}X|}
-    \hline
-    \textbf{Onderdeel} & \textbf{Te vergelijken opties} \\
-    \hline
-    Chunkingstrategie & vaste grootte, recursief, semantisch \\
-    Embeddingmodel & lokaal hostbare meertalige modellen \\
-    Retrievalmethode & dense, BM25, hybride, eventueel met reranking \\
-    Taalmodel & één lokaal gehost model (constant) \\
-    \hline
-  \end{tabularx}
   \caption{Te vergelijken variabelen.}
   \label{tab:variabelen}
-\end{table}
+  \begin{tabularx}{\textwidth}{l X}
+    \toprule
+    \textbf{Onderdeel} & \textbf{Te vergelijken opties} \\
+    \midrule
+    Chunkingstrategie  & vaste grootte, recursief, semantisch \\
+    Embeddingmodel     & lokaal hostbare meertalige modellen \\
+    Retrievalmethode   & dense, BM25, hybride, eventueel met reranking \\
+    Taalmodel          & één lokaal gehost model (constant) \\
+    \midrule
+    Extra opstelling   & GraphRAG (kennisgraaf) \\
+    \bottomrule
+  \end{tabularx}
+\end{table*}
 
-\paragraph{Tools.} Python, een framework zoals LangChain of LlamaIndex, een vectordatabase en een lokale modelserver zoals Ollama, met RAGAs voor de evaluatie. [TODO: afstemmen op de hardware en beperkingen bij Volvo.]
+\paragraph{Tools.} Python, een framework zoals LangChain of LlamaIndex, een vectordatabase en een lokale modelserver zoals Ollama, met RAGAs voor de evaluatie. [TODO voor mezelf: afstemmen op de hardware en beperkingen bij Volvo.]
 
-\paragraph{Planning.} [TODO: afstemmen op je stageplanning.]
+\paragraph{Planning.} [TODO: preciezer afstemmen op mijn stageplanning.]
 \begin{itemize}
   \item Weken 1--3: probleemanalyse en literatuurstudie. \emph{Deliverable}: overzicht van noden, documentatie en literatuur.
   \item Weken 4--5: testcorpus en testset. \emph{Deliverable}: gevalideerde testset.
@@ -178,8 +179,8 @@ Het onderzoek is een vergelijkende studie, aangevuld met een proof-of-concept. T
 \section{Verwacht resultaat, conclusie}%
 \label{sec:verwachte_resultaten}
 
-Verwacht wordt dat een hybride retrievalmethode, die zowel semantische gelijkenis als exacte termen gebruikt, beter presteert dan enkel dense retrieval, omdat technische documentatie veel codes en vakjargon bevat. Chunking die rekening houdt met de structuur van de tekst scoort naar verwachting beter dan chunks van vaste grootte, omdat onderhoudsprocedures uit samenhangende stappen bestaan. Een meertalig embeddingmodel zal waarschijnlijk beter werken dan een model dat enkel op Engels is getraind. Omdat een lokaal model naar verwachting vaker hallucineert dan een groot extern model, zullen bronvermelding en een ``ik weet het niet''-antwoord de hallucinatiegraad merkbaar verminderen.
+Er wordt verwacht dat een hybride retrievalmethode, die zowel semantische gelijkenis als exacte termen gebruikt, beter presteert dan enkel dense retrieval, omdat technische documentatie veel identificatiecodes en vakjargon bevat. Ook wordt er verwacht dat chunking die rekening houdt met de structuur van de tekst beter scoort dan chunks van vaste grootte, omdat onderhoudsprocedures uit samenhangende stappen bestaan. Een meertalig embeddingmodel zal waarschijnlijk beter werken dan een model dat enkel op Engels is getraind. Omdat een lokaal model naar verwachting vaker hallucineert dan een groot extern model, zullen de bronvermelding en antwoorden die ``ik weet het niet'' geven, de hallucinatiegraad merkbaar verminderen.
 
-De resultaten worden voorgesteld in een staafdiagram met per configuratie (x-as) de antwoordcorrectheid (y-as, 0--100\%), aangevuld met een tweede diagram voor de hallucinatiegraad per configuratie. Een derde figuur zet de correctheid af tegenover de antwoordtijd, om de afweging tussen kwaliteit en snelheid te tonen.
+De resultaten worden voorgesteld in een staafdiagram met per configuratie (x-as) de antwoordcorrectheid (y-as, 0--100\%), aangevuld met een tweede diagram voor de hallucinatiegraad per configuratie. Een derde figuur vergelijkt de correctheid met de antwoordtijd, om de afweging tussen kwaliteit en snelheid te tonen.
 
-Voor de technici van Volvo Cars Gent betekent dit onderzoek sneller toegang tot betrouwbare informatie. Voor het bedrijf levert het een onderbouwd advies op voor een lokale RAG-oplossing, en een mogelijke basis voor een verdere uitbouw met kennisgrafen. Als de resultaten afwijken van deze verwachtingen, is dat evenzeer waardevol, omdat dan onderzocht kan worden waarom de hypotheses niet kloppen.
+Voor de technici van Volvo Cars Gent betekent dit onderzoek hopelijk dat er sneller toegang tot betrouwbare informatie zal zijn. Voor het bedrijf levert het een onderbouwd advies op voor een lokale RAG-oplossing, en een mogelijke basis voor een verdere uitbouw met kennisgrafen. Als de resultaten afwijken van deze verwachtingen, is dat evenzeer waardevol, omdat dan onderzocht kan worden waarom de hypotheses niet kloppen.
