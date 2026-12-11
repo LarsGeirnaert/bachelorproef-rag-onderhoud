@@ -9,6 +9,8 @@
 \usepackage{xurl}
 \usepackage{tikz}
 \usepackage[most]{tcolorbox}
+\usepackage{placeins}
+\usepackage{float} % voor [H]
 
 % minder woordafbrekingen
 \usepackage{microtype}
@@ -87,7 +89,7 @@
 
 \begin{abstract}
   % [TODO] Pas aan zodra je de rest van het voorstel hebt aangepast.
-  Technische onderhoudsdocumentatie is omvangrijk, versnipperd en vol vakjargon, waardoor technici bij Volvo Cars Gent veel tijd verliezen aan zoeken. Een chatbot die een taalmodel combineert met \emph{retrieval-augmented generation} (RAG) kan helpen, maar in een veiligheidskritische onderhoudscontext zijn hallucinaties onaanvaardbaar, en omdat de documentatie vertrouwelijk is moet het taalmodel lokaal draaien. Dit voorstel onderzoekt welke RAG-configuratie (chunkingstrategie, embeddingmodel en retrievalmethode) met een lokaal gehost taalmodel de meest betrouwbare antwoorden geeft op Nederlandstalige technische onderhoudsdocumentatie, gemeten aan de hand van antwoordcorrectheid en hallucinatiegraad. Het onderzoek is een vergelijkende studie: eerst worden de noden en de kenmerken van de documentatie in kaart gebracht, daarna worden de configuraties getest op een gemeenschappelijke, door een domeinexpert gevalideerde testset, onder meer met het evaluatieframework RAGAs. Als eindresultaat worden een onderbouwd advies en een proof-of-concept verwacht. Naar verwachting presteert een hybride retrievalmethode met structuurbewuste chunking het best, en beperken bronvermelding en ``ik weet het niet''-antwoorden de hallucinaties verder. Voor de technici van Volvo Cars Gent betekent dit sneller toegang tot betrouwbare informatie, en voor het bedrijf een onderbouwde basis voor een lokale RAG-oplossing.
+  Technische onderhoudsdocumentatie is omvangrijk, versnipperd en vol vakjargon, waardoor technici bij Volvo Cars Gent veel tijd verliezen aan zoeken. Een chatbot die een taalmodel combineert met \emph{retrieval-augmented generation} (RAG) kan helpen, maar in een veiligheidskritische onderhoudscontext zijn hallucinaties onaanvaardbaar, en omdat de documentatie vertrouwelijk is moet het taalmodel lokaal draaien. Dit voorstel onderzoekt welke RAG-configuratie (chunkingstrategie, embeddingmodel en retrievalmethode) met een lokaal gehost taalmodel de meest betrouwbare antwoorden geeft op Nederlandstalige technische onderhoudsdocumentatie, gemeten aan de hand van antwoordcorrectheid en hallucinatiegraad. Het onderzoek is een vergelijkende studie: eerst worden de noden en de kenmerken van de documentatie in kaart gebracht, daarna worden de configuraties getest op een gemeenschappelijke, door een domeinexpert gevalideerde testset, onder meer met het evaluatieframework RAGAs. Als eindresultaat worden een onderbouwd advies en een proof-of-concept verwacht. Naar verwachting presteert een hybride retrievalmethode met structuurbewuste chunking het best, en beperken bronvermelding en ``ik weet het niet''-antwoorden de hallucinaties verder. Indien deze verwachte resultaten door het onderzoek bevestigd worden, betekent dit voor de technici van Volvo Cars Gent sneller toegang tot betrouwbare informatie, en voor het bedrijf een onderbouwde basis voor een lokale RAG-oplossing.
 \end{abstract}
 
 \tableofcontents
